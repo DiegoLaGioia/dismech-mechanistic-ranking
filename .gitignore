@@ -1,0 +1,22 @@
+# the Monarch clone: not redistributed, and it is 50k files
+dismech/
+
+# recovered session transcripts and private conversation logs: never publish
+_sessione_recuperata/
+*.jsonl
+audit.jsonl
+.audit-key
+
+# working notes that are not part of the record
+RIPRESA_SESSIONE.md
+council_*.md
+method_exploration_prompt.md
+
+# credentials: never
+.gh_token
+*.token
+
+# python
+__pycache__/
+*.pyc
+.venv/

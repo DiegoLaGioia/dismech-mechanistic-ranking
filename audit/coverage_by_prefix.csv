@@ -1,0 +1,16 @@
+prefix,total,VERIFIED,SKIPPED_PREFIX,NOT_CACHED,MISMATCH,unchecked,unchecked_pct,in_skip_prefixes
+pmid,72510,72510,0,0,0,0,0.0%,False
+orpha,7192,7192,0,0,0,0,0.0%,False
+doi,5047,0,5047,0,0,5047,100.0%,True
+clinicaltrials,984,984,0,0,0,0,0.0%,False
+url,587,582,0,5,0,5,0.9%,False
+cggv,523,523,0,0,0,0,0.0%,False
+geo,87,0,87,0,0,87,100.0%,True
+ncit,29,29,0,0,0,0,0.0%,False
+civic_assertion,26,26,0,0,0,0,0.0%,False
+ppr,24,24,0,0,0,0,0.0%,False
+https,18,18,0,0,0,0,0.0%,False
+civic_eid,13,13,0,0,0,0,0.0%,False
+metabolights,6,0,6,0,0,6,100.0%,True
+cgds,5,5,0,0,0,0,0.0%,False
+(none),1,1,0,0,0,0,0.0%,False
