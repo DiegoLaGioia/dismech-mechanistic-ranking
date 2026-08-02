@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: >-
+  Ranking mechanistic relationships between rare diseases on DisMech,
+  and the negative-set defect it exposed
+message: "If you use the adjudicated pairs or the harness, please cite this repository."
+type: dataset
+authors:
+  - given-names: Diego
+    family-names: La Gioia
+    affiliation: University of Pisa
+    email: diego.lagioia@gmail.com
+repository-code: "https://github.com/DiegoLaGioia/dismech-mechanistic-ranking"
+license: MIT
+date-released: "2026-08-02"
+keywords:
+  - rare disease
+  - mechanistic similarity
+  - Monarch Initiative
+  - DisMech
+  - Gene Ontology
+  - benchmark construction
+abstract: >-
+  A heterogeneous random walk over disease-GO-term and disease-gene layers,
+  evaluated against adversarial negatives built by Mondo co-membership, together
+  with 150 of those negatives adjudicated by hand. Between a quarter and a half
+  of the negative pool are unlabelled positives, largely because ontology
+  siblings are frequently subtypes of one disease, so hard negatives built this
+  way require an explicit depth-aware exclusion.

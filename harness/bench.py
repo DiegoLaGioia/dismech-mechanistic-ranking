@@ -8,7 +8,8 @@ Run:  python3 bench.py
 import json, collections, math, re, random, difflib, sys
 import numpy as np
 
-DM = "/tmp/dm"
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
 
 # ---------------------------------------------------------------- load
 D = json.load(open(f"{DM}/all.json"))

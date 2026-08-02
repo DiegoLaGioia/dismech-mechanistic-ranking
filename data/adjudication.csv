@@ -1,0 +1,151 @@
+sample,listing_position,pool_rank_walk,disease_a,disease_b,shared_go_count,shared_mechanism,verdict,category,category_label,pair_as_written
+A,1,1,SYCE1-related gametogenic failure,SYCP3-related spermatogenic failure,4,synaptonemal complex,YES,1,same disease split by gene,SYCE1- / SYCP3-related gametogenic failure
+A,2,2,COG1-congenital disorder of glycosylation,COG7-congenital disorder of glycosylation,3,"COG tethering complex, Golgi",YES,2,family already recognised,COG1- / COG7-CDG
+A,3,3,Carbamoyl Phosphate Synthetase I Deficiency,Citrullinemia Type I,4,urea cycle,YES,2,family already recognised,CPS1 deficiency / citrullinemia I
+A,4,4,Epidermolysis Bullosa Simplex,Junctional Epidermolysis Bullosa,0,dermo-epidermal adhesion complex,YES,2,family already recognised,epidermolysis bullosa simplex / junctional EB
+A,5,5,Lipoic Acid Synthetase Deficiency,Neonatal Severe Encephalopathy with Lactic Acidosis and Brain Abnormalities,10,lipoic acid synthesis,YES,2,family already recognised,LIAS / LIPT2 deficiency
+A,6,6,UGGT1-congenital disorder of glycosylation,UGP2-related developmental and epileptic encephalopathy 83,2,"ER glycoprotein quality control, weakly",BORDERLINE,3,"distinct, not already grouped",UGGT1-CDG / UGP2-DEE83
+A,7,7,Alkaptonuria,Tyrosinemia Type II,1,tyrosine catabolism,YES,3,"distinct, not already grouped",alkaptonuria / tyrosinemia II
+A,8,8,Arginase Deficiency,Citrullinemia Type I,2,urea cycle,YES,2,family already recognised,arginase deficiency / citrullinemia I
+A,9,9,EEFSEC Deficiency,SEPSECS Deficiency,1,selenocysteine incorporation,YES,2,family already recognised,EEFSEC / SEPSECS deficiency
+A,10,10,Rhizomelic Chondrodysplasia Punctata Type 1,Zellweger Spectrum Disorders,3,"peroxisome biogenesis, PEX",YES,2,family already recognised,RCDP type 1 / Zellweger spectrum
+A,11,11,Dextro-Transposition of the Great Arteries,Double Outlet Right Ventricle,3,outflow tract septation,YES,2,family already recognised,d-TGA / double outlet right ventricle
+A,12,12,Arginase Deficiency,N-Acetylglutamate Synthase Deficiency,1,urea cycle,YES,2,family already recognised,arginase / NAGS deficiency
+A,13,13,Autosomal Dominant Dopa-Responsive Dystonia,Autosomal Recessive Dopa-Responsive Dystonia,3,dopamine biosynthesis,YES,1,same disease split by gene,AD / AR dopa-responsive dystonia
+A,14,14,SECISBP2 Deficiency,SEPSECS Deficiency,1,selenoprotein synthesis,YES,2,family already recognised,SECISBP2 / SEPSECS deficiency
+A,15,15,ALG1-congenital disorder of glycosylation,ALG12-congenital disorder of glycosylation,4,dolichol-linked N-glycan assembly,YES,2,family already recognised,ALG1- / ALG12-CDG
+A,16,16,Alpha Thalassemia,Beta Thalassemia,7,globin chain imbalance,YES,2,family already recognised,alpha / beta thalassemia
+A,17,17,Neuronal Ceroid Lipofuscinosis 1,Neuronal Ceroid Lipofuscinosis 3,2,"neuronal ceroid lipofuscinosis, lysosomal",YES,1,same disease split by gene,NCL1 / NCL3
+A,18,18,Rhizomelic Chondrodysplasia Punctata Type 1,"Rhizomelic Chondrodysplasia Punctata, Plasmalogen-Synthesis Defect",3,plasmalogen synthesis,YES,1,same disease split by gene,RCDP type 1 / RCDP plasmalogen-synthesis defect
+A,19,19,Neuronal Ceroid Lipofuscinosis 2,Neuronal Ceroid Lipofuscinosis 3,1,as 17,YES,1,same disease split by gene,NCL2 / NCL3
+A,20,20,HROB-related gametogenic failure,MCM9-related gametogenic failure,1,HROB recruits the MCM8–MCM9 helicase,YES,1,same disease split by gene,HROB / MCM9 gametogenic failure
+A,21,21,Neuronal Ceroid Lipofuscinosis 1,Neuronal Ceroid Lipofuscinosis 2,1,as 17,YES,1,same disease split by gene,NCL1 / NCL2
+A,22,22,Familial Chylomicronemia Syndrome,Familial Hypercholesterolemia,1,"lipoprotein metabolism, different arms",BORDERLINE,3,"distinct, not already grouped",familial chylomicronemia / familial hypercholesterolemia
+A,23,23,STAG3-related gametogenic failure,SYCP3-related spermatogenic failure,3,meiotic cohesin and synaptonemal complex,YES,1,same disease split by gene,STAG3 / SYCP3 gametogenic failure
+A,24,24,COG1-congenital disorder of glycosylation,VPS53-Related Pontocerebellar Hypoplasia Type 2E,3,CATCHR-family Golgi tethering,YES,3,"distinct, not already grouped",COG1-CDG / VPS53 PCH2E
+A,25,25,Neuronal Ceroid Lipofuscinosis 1,Northern Epilepsy,1,as 17,YES,1,same disease split by gene,NCL1 / Northern epilepsy (CLN8)
+A,26,26,PTCH1-related nevoid basal cell carcinoma syndrome,SUFU-related nevoid basal cell carcinoma syndrome,2,hedgehog signalling,YES,1,same disease split by gene,PTCH1 / SUFU nevoid BCC
+A,27,27,Primary Triglyceride Deposit Cardiomyovasculopathy,Triglyceride Storage Disease Type 1,2,ABHD5 is the PNPLA2 coactivator,YES,2,family already recognised,PNPLA2 / ABHD5 triglyceride deposit disease
+A,28,28,ALG1-congenital disorder of glycosylation,DK1-congenital disorder of glycosylation,2,dolichol pathway,YES,2,family already recognised,ALG1- / DOLK-CDG
+A,29,29,ALG1-congenital disorder of glycosylation,ALG9-congenital disorder of glycosylation,4,as 15,YES,2,family already recognised,ALG1- / ALG9-CDG
+A,30,30,VPS51-Related Pontocerebellar Hypoplasia-CDG,VPS53-Related Pontocerebellar Hypoplasia Type 2E,4,GARP complex,YES,1,same disease split by gene,VPS51 / VPS53 pontocerebellar hypoplasia
+A,31,31,Delayed Sleep Phase Syndrome,Jet Lag,2,circadian entrainment,YES,2,family already recognised,delayed sleep phase syndrome / jet lag
+A,32,32,"46,XY disorder of sex development due to 5-alpha-reductase 2 deficiency",Complete androgen insensitivity syndrome,1,androgen signalling axis,YES,3,"distinct, not already grouped",5α-reductase 2 deficiency / complete AIS
+A,33,33,"46,XY disorder of sex development due to 5-alpha-reductase 2 deficiency",Partial androgen insensitivity syndrome,1,as 32,YES,3,"distinct, not already grouped",5α-reductase 2 deficiency / partial AIS
+A,34,34,TUBB2A/TUBB2B-related Cortical Malformation,TUBB3-related Tubulinopathy,5,"tubulin, neuronal migration",YES,1,same disease split by gene,TUBB2A/2B / TUBB3 tubulinopathy
+A,35,35,KATNB1-related Cortical Malformation,NDE1-related Microcephaly-Lissencephaly,7,"mitotic spindle, neuronal migration",YES,2,family already recognised,KATNB1 / NDE1 cortical malformation
+A,36,36,RARB-related syndromic microphthalmia,STRA6-related syndromic microphthalmia,1,retinoic acid signalling,YES,2,family already recognised,RARB / STRA6 syndromic microphthalmia
+A,37,37,Lipoic Acid Synthetase Deficiency,Lipoyl Transferase 1 Deficiency,3,protein lipoylation,YES,2,family already recognised,LIAS / LIPT1 deficiency
+A,38,38,HROB-related gametogenic failure,MCM8-related gametogenic failure,4,as 20,YES,1,same disease split by gene,HROB / MCM8 gametogenic failure
+A,39,39,EDN3/EDNRB Waardenburg-Shah,SOX10 Neurocristopathy Spectrum,1,"SOX10 regulates EDNRB, neural crest",YES,1,same disease split by gene,EDN3/EDNRB Waardenburg-Shah / SOX10 neurocristopathy
+A,40,40,Hurler syndrome,Sly syndrome,2,"GAG catabolism, MPS",YES,2,family already recognised,Hurler / Sly syndrome
+A,41,41,ALG12-congenital disorder of glycosylation,ALG9-congenital disorder of glycosylation,4,as 15,YES,2,family already recognised,ALG12- / ALG9-CDG
+A,42,42,Maroteaux-Lamy syndrome,Sly syndrome,3,"GAG catabolism, MPS",YES,2,family already recognised,Maroteaux-Lamy / Sly syndrome
+A,43,43,Acoustic Neuroma,Schwannomatosis,0,"merlin axis, schwannoma predisposition",YES,2,family already recognised,acoustic neuroma / schwannomatosis
+A,44,44,GNAS-related pituitary adenoma 3,GPR101-related pituitary adenoma 2,4,cAMP/PKA,YES,1,same disease split by gene,GNAS / GPR101 pituitary adenoma
+A,45,45,AGAT Deficiency,Creatine Transporter Deficiency,1,cerebral creatine deficiency,YES,2,family already recognised,AGAT deficiency / creatine transporter deficiency
+A,46,46,Autosomal Recessive Multiple Pterygium Syndrome,CHRNA1-Associated Fetal Hypo-akinesia Disorder of Prenatal Onset,2,acetylcholine receptor subunits,YES,3,"distinct, not already grouped",CHRNG multiple pterygium / CHRNA1 fetal akinesia
+A,47,47,Glycogen Storage Disease Type I,Hereditary Fructose Intolerance,3,"hepatic glucose output block, different steps",BORDERLINE,3,"distinct, not already grouped",GSD I / hereditary fructose intolerance
+A,48,48,HROB-related gametogenic failure,STAG3-related gametogenic failure,3,meiotic recombination,YES,1,same disease split by gene,HROB / STAG3 gametogenic failure
+A,49,49,MITF Waardenburg-Tietz Spectrum,PAX3-Related Waardenburg Syndrome,2,PAX3 transactivates MITF,YES,1,same disease split by gene,MITF Waardenburg-Tietz / PAX3 Waardenburg
+A,50,50,TUBA1A-related Tubulinopathy,TUBB3-related Tubulinopathy,5,as 34,YES,1,same disease split by gene,TUBA1A / TUBB3 tubulinopathy
+C,1,,Lipoic Acid Synthetase Deficiency,Neonatal Severe Encephalopathy with Lactic Acidosis and Brain Abnormalities,10,lipoic acid synthesis,YES,2,family already recognised,LIAS / LIPT2 deficiency
+C,2,,Alpha Thalassemia,Beta Thalassemia,7,globin chain imbalance,YES,2,family already recognised,alpha / beta thalassemia
+C,3,,KATNB1-related Cortical Malformation,NDE1-related Microcephaly-Lissencephaly,7,"mitotic spindle, neuronal migration",YES,2,family already recognised,KATNB1 / NDE1 cortical malformation
+C,4,,Asbestosis,Silicosis,5,"NLRP3 inflammasome, particulate-driven fibrosis",YES,2,family already recognised,asbestosis / silicosis
+C,5,,Congenital Zika Syndrome,NDE1-related Microcephaly-Lissencephaly,5,"centrosome disruption in neural progenitors, convergent",BORDERLINE,3,"distinct, not already grouped",congenital Zika syndrome / NDE1 microlissencephaly
+C,6,,RET-Rearranged Non-Small Cell Lung Cancer,ROS1-Rearranged Non-Small Cell Lung Cancer,5,receptor tyrosine kinase fusion,YES,1,same disease split by gene,RET- / ROS1-rearranged NSCLC
+C,7,,TUBA1A-related Tubulinopathy,TUBB3-related Tubulinopathy,5,tubulin,YES,1,same disease split by gene,TUBA1A / TUBB3 tubulinopathy
+C,8,,TUBB2A/TUBB2B-related Cortical Malformation,TUBB3-related Tubulinopathy,5,tubulin,YES,1,same disease split by gene,TUBB2A-2B / TUBB3 tubulinopathy
+C,9,,ALG1-congenital disorder of glycosylation,ALG12-congenital disorder of glycosylation,4,dolichol-linked N-glycan assembly,YES,2,family already recognised,ALG1- / ALG12-CDG
+C,10,,ALG1-congenital disorder of glycosylation,ALG9-congenital disorder of glycosylation,4,as 9,YES,2,family already recognised,ALG1- / ALG9-CDG
+C,11,,ALG12-congenital disorder of glycosylation,ALG9-congenital disorder of glycosylation,4,as 9,YES,2,family already recognised,ALG12- / ALG9-CDG
+C,12,,Arboleda-Tham Syndrome,BRPF1-Related Intellectual Disability,4,BRPF1 is a scaffold subunit of the KAT6A complex,YES,3,"distinct, not already grouped",KAT6A Arboleda-Tham / BRPF1-related ID
+C,13,,Asbestosis,Idiopathic Pulmonary Fibrosis,4,"TGF-β fibrosis, different initiating insult",BORDERLINE,3,"distinct, not already grouped",asbestosis / idiopathic pulmonary fibrosis
+C,14,,Asbestosis,Pulmonary Hemosiderosis,4,"alveolar macrophage handling, weak",NO,,,asbestosis / pulmonary hemosiderosis
+C,15,,Carbamoyl Phosphate Synthetase I Deficiency,Citrullinemia Type I,4,urea cycle,YES,2,family already recognised,CPS1 deficiency / citrullinemia I
+C,16,,Choriocarcinoma,Gestational Trophoblastic Neoplasm,4,choriocarcinoma is a subtype of GTN,YES,1,same disease split by gene,choriocarcinoma / gestational trophoblastic neoplasm
+C,17,,GNAS-related pituitary adenoma 3,GPR101-related pituitary adenoma 2,4,cAMP/PKA,YES,1,same disease split by gene,GNAS / GPR101 pituitary adenoma
+C,18,,HROB-related gametogenic failure,MCM8-related gametogenic failure,4,HROB recruits MCM8–MCM9,YES,1,same disease split by gene,HROB / MCM8 gametogenic failure
+C,19,,Idiopathic Pulmonary Fibrosis,Pulmonary_hypertension,4,"complication, not shared mechanism",NO,,,idiopathic pulmonary fibrosis / pulmonary hypertension
+C,20,,KRAS G12C-Mutant Non-Small Cell Lung Cancer,ROS1-Rearranged Non-Small Cell Lung Cancer,4,MAPK axis,YES,1,same disease split by gene,KRAS G12C / ROS1-rearranged NSCLC
+C,21,,Lissencephaly Spectrum Disorders,TUBB/TUBB5-related Microcephaly,4,"microtubule, neuronal migration",YES,2,family already recognised,lissencephaly spectrum / TUBB5 microcephaly
+C,22,,MALT Lymphoma,Splenic Marginal Zone Lymphoma,4,"marginal zone B cell, NF-κB",YES,2,family already recognised,MALT / splenic marginal zone lymphoma
+C,23,,Mycoplasma Pneumoniae Pneumonia,Pertussis,4,bacterial respiratory adhesion,BORDERLINE,3,"distinct, not already grouped",Mycoplasma pneumonia / pertussis
+C,24,,Osteogenesis Imperfecta Type IX,Osteogenesis Imperfecta Type XXI,4,collagen folding in the ER,YES,1,same disease split by gene,OI type IX (PPIB) / OI type XXI (KDELR2)
+C,25,,Psittacosis,Q Fever,4,"obligate intracellular bacterial entry, convergent",BORDERLINE,3,"distinct, not already grouped",psittacosis / Q fever
+C,26,,SYCE1-related gametogenic failure,SYCP3-related spermatogenic failure,4,synaptonemal complex,YES,1,same disease split by gene,SYCE1 / SYCP3 gametogenic failure
+C,27,,VPS51-Related Pontocerebellar Hypoplasia-CDG,VPS53-Related Pontocerebellar Hypoplasia Type 2E,4,GARP complex,YES,1,same disease split by gene,VPS51 / VPS53 pontocerebellar hypoplasia
+C,28,,ADNP-Related Syndrome,Arboleda-Tham Syndrome,3,"chromatin regulation, different complexes",BORDERLINE,3,"distinct, not already grouped",ADNP-related syndrome / KAT6A Arboleda-Tham
+C,29,,ALK-Rearranged Non-Small Cell Lung Cancer,RET-Rearranged Non-Small Cell Lung Cancer,3,receptor tyrosine kinase fusion,YES,1,same disease split by gene,ALK- / RET-rearranged NSCLC
+C,30,,Adenoid Cystic Carcinoma,Mucoepidermoid Carcinoma,3,"Notch axis, MAML2 and NOTCH1",YES,2,family already recognised,adenoid cystic / mucoepidermoid carcinoma
+C,31,,Adenovirus Respiratory Infection,Rhinovirus Infection,3,generic antiviral response,NO,,,adenovirus / rhinovirus respiratory infection
+C,32,,Autosomal Dominant Dopa-Responsive Dystonia,Autosomal Recessive Dopa-Responsive Dystonia,3,dopamine biosynthesis,YES,1,same disease split by gene,AD / AR dopa-responsive dystonia
+C,33,,Autosomal Recessive Ataxia Due to Ubiquinone Deficiency,Primary Coenzyme Q10 Deficiency,3,CoQ10 biosynthesis,YES,1,same disease split by gene,AR ataxia from ubiquinone deficiency / primary CoQ10 deficiency
+C,34,,BRAF V600E-Mutant Non-Small Cell Lung Cancer,KRAS G12C-Mutant Non-Small Cell Lung Cancer,3,MAPK,YES,1,same disease split by gene,BRAF V600E / KRAS G12C NSCLC
+C,35,,COA3-Related COX Deficiency,COX6B1-Related COX Deficiency,3,complex IV assembly,YES,1,same disease split by gene,COA3 / COX6B1 COX deficiency
+C,36,,COA3-Related COX Deficiency,SCO2-Related Fatal Infantile Cardioencephalomyopathy,3,complex IV assembly,YES,1,same disease split by gene,COA3 / SCO2
+C,37,,COA8-Related COX Deficiency,SURF1-Related Leigh Syndrome,3,complex IV assembly,YES,1,same disease split by gene,COA8 / SURF1 Leigh
+C,38,,COG1-congenital disorder of glycosylation,COG7-congenital disorder of glycosylation,3,COG tethering complex,YES,2,family already recognised,COG1- / COG7-CDG
+C,39,,COG1-congenital disorder of glycosylation,VPS53-Related Pontocerebellar Hypoplasia Type 2E,3,CATCHR-family Golgi tethering,YES,3,"distinct, not already grouped",COG1-CDG / VPS53 PCH2E
+C,40,,COX14-Related COX Deficiency,SCO2-Related Fatal Infantile Cardioencephalomyopathy,3,complex IV assembly,YES,1,same disease split by gene,COX14 / SCO2
+C,41,,COX18-Related COX Deficiency,COXFA4-Related COX Deficiency,3,complex IV assembly,YES,1,same disease split by gene,COX18 / COXFA4
+C,42,,COX4I2-Related Pancreatic Insufficiency-Anemia-Hyperostosis Syndrome,COX6B1-Related COX Deficiency,3,complex IV assembly,YES,1,same disease split by gene,COX4I2 / COX6B1
+C,43,,Claes-Jensen Type X-Linked Intellectual Disability,Siderius Type X-Linked Intellectual Disability,3,"histone demethylases, chromatin",YES,2,family already recognised,KDM5C / PHF8 X-linked ID
+C,44,,Cornelia de Lange syndrome,Mullegama-Klein-Martinez Syndrome,3,cohesinopathy,YES,2,family already recognised,Cornelia de Lange / Mullegama-Klein-Martinez
+C,45,,Dextro-Transposition of the Great Arteries,Double Outlet Right Ventricle,3,outflow tract septation,YES,2,family already recognised,d-TGA / double outlet right ventricle
+C,46,,EML1-related Ribbon-like Subcortical Heterotopia,TUBB/TUBB5-related Microcephaly,3,"microtubule, neuronal migration",YES,2,family already recognised,EML1 heterotopia / TUBB5 microcephaly
+C,47,,Ellis-van Creveld Syndrome,Jeune Asphyxiating Thoracic Dystrophy,3,"skeletal ciliopathy, hedgehog",YES,2,family already recognised,Ellis-van Creveld / Jeune dystrophy
+C,48,,Ellis-van Creveld Syndrome,Short-Rib Polydactyly Syndrome,3,as 47,YES,2,family already recognised,Ellis-van Creveld / short-rib polydactyly
+C,49,,Glycogen Storage Disease Type I,Hereditary Fructose Intolerance,3,"hepatic glucose output, different steps",BORDERLINE,3,"distinct, not already grouped",GSD I / hereditary fructose intolerance
+C,50,,HROB-related gametogenic failure,STAG3-related gametogenic failure,3,meiotic recombination,YES,1,same disease split by gene,HROB / STAG3 gametogenic failure
+B,,5,Lipoic Acid Synthetase Deficiency,Neonatal Severe Encephalopathy with Lactic Acidosis and Brain Abnormalities,10,lipoic acid synthesis,YES,2,family already recognised,
+B,,50,TUBA1A-related Tubulinopathy,TUBB3-related Tubulinopathy,5,tubulin,YES,1,same disease split by gene,
+B,,66,Cornelia de Lange syndrome,Mullegama-Klein-Martinez Syndrome,3,cohesinopathy,YES,2,family already recognised,
+B,,128,Hereditary Spherocytosis,Sickle Cell Disease,1,,BORDERLINE,3,"distinct, not already grouped",
+B,,138,Familial Focal Epilepsy With Variable Foci,SCN2A-Related Developmental and Epileptic Encephalopathy,0,,NO,,,
+B,,149,Fucosidosis,Mucolipidosis Type III Alpha/Beta,1,lysosomal enzyme targeting,YES,2,family already recognised,
+B,,150,Autosomal Recessive Congenital Ichthyosis,Netherton syndrome,1,"cornified envelope, barrier",YES,2,family already recognised,
+B,,152,Meningioma,Neurofibroma,0,,BORDERLINE,2,family already recognised,
+B,,153,Osteogenesis Imperfecta Type III,Osteogenesis Imperfecta Type XVII,2,type I collagen matrix,YES,1,same disease split by gene,
+B,,162,Aicardi-Goutieres Syndrome,Proteasome-Associated Autoinflammatory Syndrome,1,type I interferonopathy,YES,2,family already recognised,
+B,,164,Mycoplasma Pneumoniae Pneumonia,Pertussis,4,,BORDERLINE,3,"distinct, not already grouped",
+B,,171,Long-chain 3-hydroxyacyl-CoA Dehydrogenase Deficiency,Short-Chain Acyl-CoA Dehydrogenase Deficiency,2,fatty acid β-oxidation,YES,2,family already recognised,
+B,,177,Atelosteogenesis Type III,Cleidocranial Dysplasia,1,,NO,,,
+B,,182,BRAF V600E-Mutant Non-Small Cell Lung Cancer,KRAS G12C-Mutant Non-Small Cell Lung Cancer,3,MAPK activation,YES,1,same disease split by gene,
+B,,188,Morquio syndrome,Sanfilippo syndrome,2,"GAG catabolism, MPS",YES,2,family already recognised,
+B,,193,Osteogenesis Imperfecta Type V,Osteogenesis Imperfecta Type XIV,1,bone mineralisation,YES,1,same disease split by gene,
+B,,199,"46,XY complete gonadal dysgenesis",MCM8-related gametogenic failure,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,208,Testicular Germ Cell Tumor,Testicular Sex Cord-Stromal Neoplasm,0,,NO,,,
+B,,219,EYS-Related Retinitis Pigmentosa,MERTK-Related Retinopathy,1,,BORDERLINE,1,same disease split by gene,
+B,,246,Atopic Dermatitis,Eosinophilic Esophagitis,1,"type 2 inflammation, both treated with dupilumab",YES,3,"distinct, not already grouped",
+B,,296,Bronchiectasis,Chronic Beryllium Disease,1,,NO,,,
+B,,371,Cutaneous collagenous vasculopathy,Segmental arterial mediolysis,1,,BORDERLINE,3,"distinct, not already grouped",
+B,,373,HAO1-Related Glycolate Oxidase Deficiency,SLC26A1-Related Oxalate Transporter Deficiency,0,oxalate handling,YES,3,"distinct, not already grouped",
+B,,377,Ectodermal Dysplasia and Immunodeficiency 2,STK4 Deficiency,0,,NO,,,
+B,,381,Hypertensive Heart Disease,Left ventricular noncompaction,0,,NO,,,
+B,,384,Hepatic veno-occlusive disease-immunodeficiency syndrome,IKBKG ectodermal dysplasia with immunodeficiency,0,,NO,,,
+B,,395,Narcolepsy,Obstructive Sleep Apnea,0,,NO,,,
+B,,400,Acquired Thrombotic Thrombocytopenic Purpura,Immune Thrombocytopenia,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,401,Duane Retraction Syndrome,TUBB2A/TUBB2B-related Cortical Malformation,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,407,Cutaneous collagenous vasculopathy,Thromboangiitis obliterans,1,,NO,,,
+B,,408,Chagas disease,Dientamoebiasis,1,,NO,,,
+B,,412,Acute Disseminated Encephalomyelitis,FAS-related Autoimmune Lymphoproliferative Syndrome,0,,NO,,,
+B,,414,Niemann-Pick Disease Type C,Sanfilippo syndrome,0,,BORDERLINE,2,family already recognised,
+B,,420,Cogan Syndrome,Meniere's Disease,1,,BORDERLINE,3,"distinct, not already grouped",
+B,,422,Feingold Syndrome,Myoclonus-Dystonia Syndrome,0,,NO,,,
+B,,441,DECR Deficiency,Pearson syndrome,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,442,Alstrom Syndrome,X-linked Hypohidrotic Ectodermal Dysplasia,0,,NO,,,
+B,,490,BEST1-Related Dominant Retinopathy,RCBTB1-Related Retinopathy,0,,BORDERLINE,1,same disease split by gene,
+B,,507,Segmental arterial mediolysis,Thromboangiitis obliterans,0,,NO,,,
+B,,531,Borderline Personality Disorder,Generalized Anxiety Disorder,0,,NO,,,
+B,,532,Bilateral Striopallidodentate Calcinosis,Biotin-Thiamine-Responsive Basal Ganglia Disease,0,,NO,,,
+B,,552,Beta-Ketothiolase Deficiency,Combined Malonic and Methylmalonic Aciduria,0,,BORDERLINE,2,family already recognised,
+B,,555,Chemotherapy-Induced Nausea and Vomiting,Retrograde Cricopharyngeus Dysfunction,0,,NO,,,
+B,,560,Attention Deficit-Hyperactivity Disorder,Social Anxiety Disorder,0,,NO,,,
+B,,570,Beta-Ketothiolase Deficiency,Inborn Disorder of Cobalamin Metabolism and Transport,0,,BORDERLINE,2,family already recognised,
+B,,573,Autoimmune Autonomic Ganglionopathy,Postural Orthostatic Tachycardia Syndrome,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,579,Acute Annular Outer Retinopathy,Acute Lichenoid Pityriasis,0,,NO,,,
+B,,583,Monomelic Amyotrophy,Paralytic Poliomyelitis,0,,BORDERLINE,3,"distinct, not already grouped",
+B,,590,Biotin-Thiamine-Responsive Basal Ganglia Disease,Hereditary Hyperekplexia,0,,NO,,,
+B,,594,Inborn Disorder of Bile Acid Synthesis,Trimethylaminuria,0,,NO,,,

@@ -9,7 +9,8 @@ try:
 except ImportError:
     from yaml import SafeLoader as L
 
-D = "/sessions/sweet-trusting-edison/mnt/dismech-audit/dismech/kb/disorders"
+import os
+D = os.environ.get("DISMECH_DIR", "dismech/kb/disorders")
 files = sorted(glob.glob(os.path.join(D, "*.yaml")))[int(sys.argv[1]):int(sys.argv[2])]
 
 def refs(o, out):

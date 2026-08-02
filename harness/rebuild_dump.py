@@ -2,7 +2,9 @@ import glob, json, os, sys, time
 import yaml
 try: from yaml import CSafeLoader as L
 except ImportError: from yaml import SafeLoader as L
-D="/sessions/wizardly-youthful-dijkstra/mnt/dismech-audit/dismech/kb/disorders"
+import os
+D=os.environ.get("DISMECH_DIR", "dismech/kb/disorders")
+DM=os.environ.get("DM_DIR", "/tmp/dm")
 files=sorted(glob.glob(os.path.join(D,"*.yaml")))[int(sys.argv[1]):int(sys.argv[2])]
 allo=[]; meta=[]; graphs=[]
 t0=time.time()
@@ -42,7 +44,7 @@ for i,f in enumerate(files):
     meta.append({"disease":nm_,"mondo":((d.get("disease_term") or {}).get("term") or {}).get("id"),
                  "parents":d.get("parents") or [],"hpo":ph,"category":d.get("category")})
     if i%300==0: print(i,int(time.time()-t0),"s",flush=True)
-json.dump(allo,open(f"/tmp/dm/p_all_{sys.argv[1]}.json","w"))
-json.dump(graphs,open(f"/tmp/dm/p_gr_{sys.argv[1]}.json","w"))
-json.dump(meta,open(f"/tmp/dm/p_me_{sys.argv[1]}.json","w"))
+json.dump(allo,open(f"{DM}/p_all_{sys.argv[1]}.json","w"))
+json.dump(graphs,open(f"{DM}/p_gr_{sys.argv[1]}.json","w"))
+json.dump(meta,open(f"{DM}/p_me_{sys.argv[1]}.json","w"))
 print("DONE",len(allo),int(time.time()-t0),"s",flush=True)
