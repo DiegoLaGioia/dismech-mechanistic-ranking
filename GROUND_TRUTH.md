@@ -1,5 +1,12 @@
 # Ground truth — verified facts only
 
+> **Read before reuse.** The evaluation discussed here contains 150
+> adjudication rows but only 126 unique unordered disease pairs because the
+> samples overlap. It was performed once by a single, non-blinded adjudicator
+> who also authored the positive set. The historical ranker was being tested
+> and falsified; these files are not a validated benchmark or clinical ground
+> truth.
+
 **Compiled:** 1 August 2026
 **Scope:** everything established by direct observation during this session. No proposals, no plans, no ideas considered and discarded. Where something is uncertain it is marked `[unverified]`.
 

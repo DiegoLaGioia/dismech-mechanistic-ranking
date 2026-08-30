@@ -1,5 +1,11 @@
 # Mechanistic relationships between rare diseases on DisMech
 
+> **Evaluation caveat.** The 150 adjudication rows contain 126 unique
+> unordered disease pairs because the three samples overlap. One adjudicator,
+> who also built the positive set, reviewed them with disease names visible.
+> The ranker is a historical system under falsification, not a validated
+> benchmark or deployable disease-pair recommender.
+
 Code and data behind a Track 1 application to Anthropic's AI for Science rare
 disease research grants. All measurements are at DisMech commit
 [`539b85e`](https://github.com/monarch-initiative/dismech/commit/539b85edecb88e502c2cb9a4a7a60258b2e3a14d).
@@ -77,5 +83,6 @@ every winning hyperparameter was tuned on the same evaluation, and precision at
 the head does not separate the walk from the baseline. §10 of the proposal has
 the rest.
 
-MIT licence. DisMech is a Monarch Initiative resource and is not redistributed
-here.
+Original code and analysis are MIT-licensed. Selected DisMech-derived audit
+rows, including `audit/snippet_shape_hits.csv`, redistribute upstream content
+under DisMech's CC BY 4.0 content license; see `THIRD_PARTY_NOTICES.md`.

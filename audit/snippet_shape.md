@@ -1,5 +1,11 @@
 # Snippet shape on mechanistic claims
 
+> **Provenance and license.** The companion CSV `snippet_shape_hits.csv`
+> contains selected fields and evidence snippets from Monarch Initiative
+> DisMech commit `539b85e`. That upstream-derived content is redistributed
+> under CC BY 4.0 with attribution; it is not covered by this repository's MIT
+> license. See `../THIRD_PARTY_NOTICES.md`.
+
 DisMech commit `539b85edecb88e502c2cb9a4a7a60258b2e3a14d`  
 Files: 1730
 

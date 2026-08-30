@@ -1,5 +1,11 @@
 # Adjudication of 150 hard negatives
 
+> **Scope and dependence warning.** These 150 rows represent 126 unique
+> unordered disease pairs because samples A, B, and C overlap. A single
+> adjudicator reviewed them with disease names visible and also authored the
+> positive set. Reported precision is therefore exploratory and optimistic;
+> this is an audit of a historical ranker, not a validated benchmark.
+
 Three samples of 50, drawn from the same 600-pair hard negative set, adjudicated
 against the same question: **do these two diseases share a mechanism specific
 enough that an intervention aimed at it could plausibly be tested in both?**
