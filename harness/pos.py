@@ -1,6 +1,13 @@
-# External positive set: established mechanistic relationships between DISTINCT rare
-# diseases with DIFFERENT causative genes, written from domain knowledge WITHOUT
-# consulting DisMech term overlap.
+"""Hand-written positive set, loaded by bench.py as ``POS``.
+
+External positive set: established mechanistic relationships between DISTINCT rare
+diseases with DIFFERENT causative genes, written from domain knowledge WITHOUT
+consulting DisMech term overlap.
+
+Each row holds the two diseases, the shared mechanism and a tag. The diseases of the pairs
+tagged ``contaminated`` are excluded from the held-out set.
+"""
+
 POS = [
  ("Hurler syndrome","Hunter syndrome","glycosaminoglycan degradation","clean"),
  ("Tay-Sachs disease","Sandhoff disease","GM2 ganglioside catabolism","clean"),

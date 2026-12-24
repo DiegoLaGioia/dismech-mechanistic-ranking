@@ -1,11 +1,19 @@
-"""Emit the three adjudicated samples as rows, with rank, for CSV assembly."""
+"""Emit the three adjudicated samples as rows, with rank, for CSV assembly.
+
+A is the top 50 hard negatives under the walk, C the top 50 under the shared-GO count, B is
+50 drawn at random with seed 4242. Writes samples.json in DM_DIR.
+"""
 import json, random
 import os
 exec(open(os.environ.get('DM_DIR','/tmp/dm')+'/bench.py').read().split('if __name__')[0])
 import numpy as np
 W = walk([(A_dt,0.1),(A_dg,0.9)])
-def s_walk(a,b): return float(W[idx[a],idx[b]]+W[idx[b],idx[a]])
-def s_count(a,b): return len(dis_terms[a]&dis_terms[b])
+def s_walk(a,b):
+    """Score a pair with the walk at gene weight 0.9, summed over both directions."""
+    return float(W[idx[a],idx[b]]+W[idx[b],idx[a]])
+def s_count(a,b):
+    """Score a pair by the number of GO terms the two diseases share."""
+    return len(dis_terms[a]&dis_terms[b])
 rank_w = sorted(NEG["hard"], key=lambda p:-s_walk(*p))
 pos_w = {p:i+1 for i,p in enumerate(rank_w)}
 rank_c = sorted(NEG["hard"], key=lambda p:(-s_count(*p), p[0], p[1]))

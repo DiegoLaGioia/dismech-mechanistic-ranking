@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-r"""
-Snippet-shape filter: which evidence supporting *mechanistic* claims is drawn
-from structured-record fields rather than from prose about mechanism.
+r"""Snippet-shape filter: mechanistic claims backed by structured-record fields, not prose.
+
+It finds which evidence supporting *mechanistic* claims is drawn from
+structured-record fields rather than from prose about mechanism.
 
 Motivation. In Canavan_Disease.yaml a causal edge to `EEG abnormality` is
 supported by the snippet "HP:0002353 | EEG abnormality | Very frequent" quoted
@@ -68,6 +69,7 @@ STRUCTURED_PREFIXES = {"orpha", "mondo", "ncit", "cggv", "clinicaltrials",
 
 
 def shape_of(snippet: str) -> str:
+    """Name of the first shape in ``SHAPES`` that the snippet matches, or ``PROSE``."""
     s = snippet or ""
     for name, rx in SHAPES:
         if rx.search(s):
@@ -76,6 +78,10 @@ def shape_of(snippet: str) -> str:
 
 
 def wilson(k, n):
+    """Proportion ``k / n`` with its 95% Wilson interval, as ``(p, low, high)``.
+
+    Better than the normal approximation at small n. All zeros when ``n`` is 0.
+    """
     if n == 0:
         return 0.0, 0.0, 0.0
     z, p = 1.96, k / n
@@ -86,11 +92,17 @@ def wilson(k, n):
 
 
 def prefix_of(ref: str) -> str:
+    """Lowercase prefix of a reference identifier, or ``(none)`` without a colon."""
     r = (ref or "").strip()
     return r.split(":", 1)[0].lower() if ":" in r else "(none)"
 
 
 def main():
+    """Classify the evidence on mechanistic claims and write the report and the hits.
+
+    A hit is a snippet that is not prose, or any snippet cited to a structured record. Files
+    that do not parse are skipped silently but still counted in the report header.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="dismech")
     ap.add_argument("--out", default="audit/")

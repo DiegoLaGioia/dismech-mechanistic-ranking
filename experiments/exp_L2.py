@@ -21,9 +21,15 @@ print("references by number of citing diseases:",
       f"  >5: {sum(1 for v in cite.values() if v > 5)}")
 
 def mk(M):
+    """Turn a walk matrix into a symmetric pair score, ``M[a, b] + M[b, a]``."""
     return lambda a, b: float(M[idx[a], idx[b]] + M[idx[b], idx[a]])
 
 def build(kmax):
+    """Build the disease x reference matrix, dropping the references cited by too many diseases.
+
+    Args:
+        kmax: Highest number of citing diseases allowed per reference; 0 keeps them all.
+    """
     keep = {r for r, c in cite.items() if c <= kmax} if kmax else set(cite)
     ridx = {r: i for i, r in enumerate(sorted(keep))}
     A = np.zeros((N, len(ridx)), dtype=np.float32)

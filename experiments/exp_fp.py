@@ -2,12 +2,16 @@
 
 Council section 3, item 2: the fraction of top-ranked false positives that turn
 out to be unlabelled positives is the only honest quantification of defect 7.1.
+
+Prints the top 50 and writes them to /tmp/dm/fp50.json.
 """
 exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
 import numpy as np
 
 W = walk([(A_dt, 0.1), (A_dg, 0.9)])
-def sc(a, b): return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
+def sc(a, b):
+    """Score a pair with the walk at gene weight 0.9, summed over both directions."""
+    return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
 
 rank = sorted(NEG["hard"], key=lambda p: -sc(*p))
 pos_scores = sorted((sc(a, b) for a, b, _ in POSITIVES), reverse=True)
