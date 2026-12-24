@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-Graph foreign-key validator for DisMech.
+r"""Graph foreign-key validator for DisMech.
 
 Several fields point at pathophysiology nodes by name, within the same file:
 
@@ -18,8 +17,8 @@ Advisory and read-only. It writes a report and a repair table; it never edits
 a knowledge base file.
 
 Usage
-    python validate_graph_pointers.py --repo .\\dismech --out audit\\
-    python validate_graph_pointers.py --repo .\\dismech --strict     # exit 1 on any dangling pointer
+    python validate_graph_pointers.py --repo .\dismech --out audit\
+    python validate_graph_pointers.py --repo .\dismech --strict     # exit 1 on any dangling pointer
 
 Outputs
     audit/dangling_pointers.csv   one row per unresolved pointer, with a suggestion
@@ -41,7 +40,10 @@ SUGGEST_CUTOFF = 0.72
 
 
 def line_index(text: str, needle: str, used: set) -> int:
-    """First line number containing `needle` that has not been claimed yet."""
+    """First line number containing `needle` that has not been claimed yet.
+
+    The line is added to ``used``, so repeated targets get successive lines. 0 if not found.
+    """
     for i, line in enumerate(text.split("\n"), 1):
         if i in used:
             continue
@@ -52,11 +54,16 @@ def line_index(text: str, needle: str, used: set) -> int:
 
 
 def node_of(pointer: str) -> str:
-    """`attaches_to` values may be bare names or 'section#Name'."""
+    """Node name in an `attaches_to` value, given bare or as 'section#Name'."""
     return pointer.split("#", 1)[1].strip() if "#" in pointer else pointer.strip()
 
 
 def check_file(path: Path):
+    """List the unresolved pointers of one disorder file, each with the closest existing name.
+
+    Returns:
+        The rows and None, or no rows and an error record if the YAML does not parse.
+    """
     raw = path.read_text(encoding="utf-8")
     try:
         doc = yaml.safe_load(raw)
@@ -129,6 +136,7 @@ def check_file(path: Path):
 
 
 def main():
+    """Check every disorder file, write the report and return the exit code."""
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="dismech")
     ap.add_argument("--out", default="audit/")

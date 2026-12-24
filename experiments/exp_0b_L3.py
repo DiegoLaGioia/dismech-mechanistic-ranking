@@ -32,24 +32,33 @@ same = np.array([1 if (par[x] & par[y]) else 0 for x, y in PAIRS])
 print(f"random pairs {len(PAIRS)}   same-area {same.sum()} ({same.mean():.1%})")
 
 def spearman(u, v):
+    """Spearman correlation, with ties sharing their mean rank."""
     return float(np.corrcoef(_rank(np.asarray(u, float)), _rank(np.asarray(v, float)))[0, 1])
 
 def auc_bin(score, label):
+    """AUC of ``score`` at separating pairs with label 1 from the others."""
     r = _rank(np.asarray(score, float))
     p = label == 1; q = ~p
     np_, nq = p.sum(), q.sum()
     return float((r[p].sum() - np_ * (np_ + 1) / 2) / (np_ * nq))
 
 def diagnose(nm, vals):
+    """Print and return both diagnostics for one layer, scored on the shared random pairs.
+
+    Returns:
+        Spearman rho against the shared-GO count, and AUC on the same-area label.
+    """
     rho = spearman(vals, cnt)
     ap  = auc_bin(vals, same)
     print(f"{nm:34} redundancy rho={rho:+.3f}   area-proxy AUC={ap:.3f}")
     return rho, ap
 
 def mk(M):
+    """Turn a walk matrix into a symmetric pair score, ``M[a, b] + M[b, a]``."""
     return lambda a, b: float(M[idx[a], idx[b]] + M[idx[b], idx[a]])
 
 def vec(fn):
+    """Score all the shared random pairs with ``fn``, in the order of ``PAIRS``."""
     return np.array([fn(names[x], names[y]) for x, y in PAIRS], float)
 
 print("\n=== 0b diagnostics on existing layers ===")
@@ -64,10 +73,11 @@ diagnose("shared HPO count",
 # ---------------------------------------------------------------- L3
 print("\n=== L3: direction-discordant shared terms ===")
 def dirs(n, t):
+    """Direction modifiers that disease ``n`` attaches to GO term ``t``, possibly none."""
     return TM[n].get(t, set())
 
 def f_disc(a, b):
-    """shared terms where one disease says INCREASED and the other DECREASED."""
+    """Count the shared terms where one disease says INCREASED and the other DECREASED."""
     s = 0
     for t in dis_terms[a] & dis_terms[b]:
         da, db = dirs(a, t), dirs(b, t)
@@ -77,6 +87,7 @@ def f_disc(a, b):
     return s
 
 def f_disc_ic(a, b):
+    """Like ``f_disc``, with each term weighted by its information content."""
     s = 0.0
     for t in dis_terms[a] & dis_terms[b]:
         da, db = dirs(a, t), dirs(b, t)
@@ -86,6 +97,7 @@ def f_disc_ic(a, b):
     return s
 
 def f_conc(a, b):
+    """Count the shared terms both diseases mark alike: INCREASED, DECREASED or ABNORMAL."""
     s = 0
     for t in dis_terms[a] & dis_terms[b]:
         da, db = dirs(a, t), dirs(b, t)

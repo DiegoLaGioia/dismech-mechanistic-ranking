@@ -8,8 +8,12 @@ exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
 import numpy as np
 
 W = walk([(A_dt, 0.1), (A_dg, 0.9)])
-def s_walk(a, b): return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
-def s_count(a, b): return len(dis_terms[a] & dis_terms[b])
+def s_walk(a, b):
+    """Score a pair with the walk at gene weight 0.9, summed over both directions."""
+    return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
+def s_count(a, b):
+    """Score a pair by the number of GO terms the two diseases share."""
+    return len(dis_terms[a] & dis_terms[b])
 
 # tie-break the count deterministically and *against* us: alphabetical, not by walk
 rank_c = sorted(NEG["hard"], key=lambda p: (-s_count(*p), p[0], p[1]))

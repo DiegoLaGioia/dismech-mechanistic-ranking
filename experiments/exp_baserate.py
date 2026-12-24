@@ -8,7 +8,9 @@ exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
 import numpy as np, random, collections
 
 W = walk([(A_dt, 0.1), (A_dg, 0.9)])
-def sc(a, b): return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
+def sc(a, b):
+    """Score a pair with the walk at gene weight 0.9, summed over both directions."""
+    return float(W[idx[a], idx[b]] + W[idx[b], idx[a]])
 rank = sorted(NEG["hard"], key=lambda p: -sc(*p))
 pos_in_rank = {p: i for i, p in enumerate(rank)}
 

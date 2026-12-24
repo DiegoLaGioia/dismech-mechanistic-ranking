@@ -9,9 +9,14 @@ import numpy as np
 print(f"positives {len(POSITIVES)}   negatives {{k: 600}}")
 
 # ---------------- baselines
-def f_count(a, b):  return len(dis_terms[a] & dis_terms[b])
-def f_ic(a, b):     return sum(IC[t] for t in dis_terms[a] & dis_terms[b])
+def f_count(a, b):
+    """Score a pair by the number of GO terms the two diseases share."""
+    return len(dis_terms[a] & dis_terms[b])
+def f_ic(a, b):
+    """Score a pair by the summed information content of its shared GO terms."""
+    return sum(IC[t] for t in dis_terms[a] & dis_terms[b])
 def f_jacc(a, b):
+    """Jaccard index of the two GO-term sets, 0 when both are empty."""
     A, B = dis_terms[a], dis_terms[b]
     return len(A & B) / len(A | B) if (A | B) else 0.0
 
@@ -20,6 +25,7 @@ W_dg  = walk([(A_dg, 1.0)])
 W_dh  = walk([(A_dh, 1.0)])
 
 def mk(M):
+    """Turn a walk matrix into a symmetric pair score, ``M[a, b] + M[b, a]``."""
     return lambda a, b: float(M[idx[a], idx[b]] + M[idx[b], idx[a]])
 
 rows = [

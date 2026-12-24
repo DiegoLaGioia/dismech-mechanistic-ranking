@@ -1,3 +1,14 @@
+"""Parse a slice of the DisMech disorder files into three JSON dumps.
+
+Usage: python3 harness/rebuild_dump.py START STOP
+START and STOP slice the sorted file list. DISMECH_DIR overrides the input folder and
+DM_DIR the output one.
+
+Writes p_all_START.json (nodes, genes, category), p_gr_START.json (the same nodes with
+their causal edges) and p_me_START.json (Mondo parents and HPO terms). bench.py reads
+all.json, graphs.json, m0.json and m900.json from the same folder.
+"""
+
 import glob, json, os, sys, time
 import yaml
 try: from yaml import CSafeLoader as L

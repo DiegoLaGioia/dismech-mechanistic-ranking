@@ -1,5 +1,7 @@
-"""T4 - rebuild the hard negative pool with the transitive closure of the positive
-set excluded, and re-report every headline number on the repaired pool.
+"""T4 - rebuild the hard negative pool without pairs drawn from the positive-set diseases.
+
+The transitive closure of the positive set is excluded, and every headline number is
+re-reported on the repaired pool.
 
 Defect being fixed (ADJUDICATION.md): the exclusion rule removed the exact
 positive PAIRS only, so citrullinemia I x CPS1 was admitted as a negative while
@@ -16,9 +18,11 @@ POSDIS = {a for a,b,_,_ in matched} | {b for a,b,_,_ in matched}
 print(f"diseases appearing anywhere in the matched positive set: {len(POSDIS)}")
 
 def ok2(a,b):
+    """Apply ``ok`` and also refuse pairs with both diseases in the matched positive set."""
     return ok(a,b) and not (a in POSDIS and b in POSDIS)
 
 def neg_hard_repaired(k=600, seed=13):
+    """Draw the hard negatives as ``neg_hard`` does, with ``ok2`` as the filter."""
     rng = random.Random(seed); pool=[]
     for p,mem in parent_members.items():
         if 2 <= len(mem) <= 400: pool.append(sorted(mem))
@@ -48,8 +52,12 @@ print(f"pairs in the OLD pool with both endpoints in the positive set: {len(drop
 for p in dropped[:12]: print("   dropped:", p)
 
 W = walk([(A_dt,0.1),(A_dg,0.9)])
-def s_walk(a,b): return float(W[idx[a],idx[b]] + W[idx[b],idx[a]])
-def s_count(a,b): return len(dis_terms[a] & dis_terms[b])
+def s_walk(a,b):
+    """Score a pair with the walk at gene weight 0.9, summed over both directions."""
+    return float(W[idx[a],idx[b]] + W[idx[b],idx[a]])
+def s_count(a,b):
+    """Score a pair by the number of GO terms the two diseases share."""
+    return len(dis_terms[a] & dis_terms[b])
 
 pos_w=[s_walk(a,b) for a,b,_ in POSITIVES]; pos_c=[s_count(a,b) for a,b,_ in POSITIVES]
 res={}

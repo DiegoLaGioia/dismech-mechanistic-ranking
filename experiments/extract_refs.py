@@ -2,6 +2,9 @@
 
 Every EvidenceItem anywhere in a disorder file carries a `reference`. We collect
 them per disease, keeping the reference string as-is (PMID:xxxx, doi:xxxx).
+
+Usage: python3 extract_refs.py START STOP
+START and STOP slice the sorted file list. Writes /tmp/dm/rSTART.json.
 """
 import glob, json, os, sys, yaml
 try:
@@ -14,6 +17,7 @@ D = os.environ.get("DISMECH_DIR", "dismech/kb/disorders")
 files = sorted(glob.glob(os.path.join(D, "*.yaml")))[int(sys.argv[1]):int(sys.argv[2])]
 
 def refs(o, out):
+    """Add to the set ``out`` every ``reference`` string found at any depth of ``o``."""
     if isinstance(o, dict):
         r = o.get("reference")
         if isinstance(r, str) and r.strip():

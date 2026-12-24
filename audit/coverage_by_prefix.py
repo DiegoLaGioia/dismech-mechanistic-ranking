@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-Reference-check coverage, broken down by identifier prefix.
+r"""Reference-check coverage, broken down by identifier prefix.
 
 Runs DisMech's own reference_snippet_audit machinery over the whole knowledge
 base and reports the verified / skipped-by-prefix / not-cached / mismatched
@@ -10,11 +9,12 @@ them, so which identifier families actually escape checking is not visible.
 Nothing here reimplements their matching. It imports their CachedReferenceIndex
 and check_pair, so "verified" means exactly what it means in their CI.
 
-Usage, from C:\\Users\\diego\\dismech-audit :
+Usage, from C:\Users\diego\dismech-audit :
 
-    python coverage_by_prefix.py --repo .\\dismech --out audit\\
+    python coverage_by_prefix.py --repo .\dismech --out audit\
 
-Writes audit/coverage_by_prefix.md and audit/coverage_by_prefix.csv.
+Writes audit/coverage_by_prefix.md and audit/coverage_by_prefix.csv, plus
+audit/mismatch_examples.md when a snippet is not found in its cached text.
 """
 
 import argparse
@@ -27,6 +27,10 @@ from pathlib import Path
 
 
 def wilson(k, n):
+    """Proportion ``k / n`` with its 95% Wilson interval, as ``(p, low, high)``.
+
+    Better than the normal approximation at small n. All zeros when ``n`` is 0.
+    """
     if n == 0:
         return 0.0, 0.0, 0.0
     z, p = 1.96, k / n
@@ -37,6 +41,10 @@ def wilson(k, n):
 
 
 def main():
+    """Check every reference/snippet pair and write the coverage report and table.
+
+    Exits with a message if the DisMech modules cannot be imported from ``--repo``.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="dismech")
     ap.add_argument("--out", default="audit/")

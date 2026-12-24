@@ -78,6 +78,11 @@ ALIAS = {
 }
 
 def match(q):
+    """Resolve a disease name to its DisMech entry, or None if it has none.
+
+    Tries the alias table, then a case-insensitive match, then the closest name at
+    similarity 0.88 or higher.
+    """
     k = q.strip().lower()
     if k in ALIAS:
         v = ALIAS[k]
@@ -103,6 +108,7 @@ POSITIVES = [(a, b, why) for a, b, why, tag in matched
 
 # ---------------------------------------------------------------- negatives
 def area_of(n):
+    """Mondo parent classes of a disease, empty if unknown."""
     m = META.get(n, {})
     ps = [p for p in (m.get("parents") or [])]
     return ps
@@ -116,11 +122,17 @@ cat = {n: (META.get(n, {}) or {}).get("category") for n in names}
 posset = {frozenset((a, b)) for a, b, _ in POSITIVES}
 
 def ok(a, b):
+    """Tell whether a pair can be a negative.
+
+    The diseases must differ, share no gene, not contain one another's name, and not form a
+    held-out positive pair.
+    """
     return (a != b and not (genes[a] & genes[b])
             and a.lower() not in b.lower() and b.lower() not in a.lower()
             and frozenset((a, b)) not in posset)
 
 def neg_random(k=600, seed=11):
+    """Draw ``k`` admissible negative pairs uniformly at random."""
     rng = random.Random(seed); out = set()
     while len(out) < k:
         a, b = rng.sample(names, 2)
@@ -129,6 +141,10 @@ def neg_random(k=600, seed=11):
     return sorted(out)
 
 def neg_matched(k=600, seed=12):
+    """Draw ``k`` negatives whose size matches the positives.
+
+    The total GO-term count of a pair must be within 3 of that of some positive pair.
+    """
     rng = random.Random(seed); out = set()
     sizes = [len(dis_terms[a]) + len(dis_terms[b]) for a, b, _ in POSITIVES]
     while len(out) < k:
@@ -138,8 +154,11 @@ def neg_matched(k=600, seed=12):
     return sorted(out)
 
 def neg_hard(k=600, seed=13):
-    """Same Mondo parent class or same DisMech category, no shared gene,
-    GO-term counts within 4."""
+    """Draw up to ``k`` negatives that look alike in area and size.
+
+    Same Mondo parent class or same DisMech category, no shared gene,
+    GO-term counts within 4.
+    """
     rng = random.Random(seed)
     pool = []
     for p, mem in parent_members.items():
@@ -192,11 +211,25 @@ for n in names:
         A_dh[idx[n], hidx[h]] = 1.0
 
 def nw(Am):
+    """Disease-to-disease transition matrix of one step through a feature layer.
+
+    Each step goes from a disease to one of its features, then to a disease carrying it. A
+    disease without features gets a zero row.
+    """
     Dr = np.maximum(Am.sum(1), 1); Dc = np.maximum(Am.sum(0), 1)
     return (Am / Dr[:, None]) @ ((Am / Dc[None, :]).T)
 
 def walk(layers, steps=6, alpha=0.15):
-    """layers: list of (matrix, weight); weights are renormalised to sum to 1."""
+    """Score every disease pair with a truncated random walk with restart over mixed layers.
+
+    Args:
+        layers: list of (matrix, weight); weights are renormalised to sum to 1.
+        steps: Number of steps kept in the sum.
+        alpha: Restart probability.
+
+    Returns:
+        An N x N matrix of scores, not symmetric in general.
+    """
     tot = sum(w for _, w in layers)
     Pmix = np.zeros((N, N), dtype=np.float32)
     for M, w in layers:
@@ -210,12 +243,14 @@ def walk(layers, steps=6, alpha=0.15):
 
 # ---------------------------------------------------------------- AUC
 def auc(pos, neg):
+    """Mann-Whitney AUC of the positive over the negative scores; ties count one half."""
     p = np.asarray(pos, float); n = np.asarray(neg, float)
     allv = np.concatenate([p, n])
     r = _rank(allv)
     return (r[:len(p)].sum() - len(p) * (len(p) + 1) / 2) / (len(p) * len(n))
 
 def _rank(v):
+    """Ranks starting at 1, with ties sharing their mean rank."""
     o = np.argsort(v, kind="mergesort")
     r = np.empty(len(v), float); sv = v[o]
     i = 0
@@ -228,7 +263,12 @@ def _rank(v):
     return r
 
 def delong(pos1, neg1, pos2, neg2):
-    """Paired DeLong for two correlated ROC curves on the same samples."""
+    """Paired DeLong for two correlated ROC curves on the same samples.
+
+    Returns:
+        AUC of the second score minus the first, the bounds of its 95% interval and the
+        two-sided p-value.
+    """
     p1, n1 = np.asarray(pos1, float), np.asarray(neg1, float)
     p2, n2 = np.asarray(pos2, float), np.asarray(neg2, float)
     m, nn = len(p1), len(n1)
@@ -250,6 +290,11 @@ def delong(pos1, neg1, pos2, neg2):
     return d, d - 1.96 * se, d + 1.96 * se, p
 
 def evaluate(fn, sets=("random", "matched", "hard")):
+    """Score the positives against each negative set with ``fn``.
+
+    Returns:
+        For each set name, the AUC, the positive scores and the negative scores.
+    """
     out = {}
     pos = [fn(a, b) for a, b, _ in POSITIVES]
     for s in sets:

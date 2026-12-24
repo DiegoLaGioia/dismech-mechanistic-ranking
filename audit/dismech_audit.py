@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-DisMech causal-edge and evidence audit — extraction and scaffolding.
+"""DisMech causal-edge and evidence audit — extraction and scaffolding.
 
 Produces the artifact the review panels converged on: a pinned-commit, seeded,
 pre-registered audit with structural counts computed automatically and every
@@ -82,6 +81,11 @@ SLOT_KEYS = ("relationship_type", "variant_origin", "penetrance", "expressivity"
 # ------------------------------------------------------------------ walking
 
 def ref_kind(ref: str) -> str:
+    """Classify a reference: ``pmid``, its lowercase prefix, ``other`` or ``none``.
+
+    ``other`` is text without a prefix, ``none`` an empty reference. A malformed PMID still
+    returns ``pmid``, as its prefix.
+    """
     r = (ref or "").strip()
     if re.fullmatch(r"PMID:\s*\d+", r, re.I):
         return "pmid"
@@ -91,11 +95,13 @@ def ref_kind(ref: str) -> str:
 
 
 def pmid_of(ref: str):
+    """PMID digits of a well-formed ``PMID:`` reference, None for anything else."""
     m = re.fullmatch(r"PMID:\s*(\d+)", (ref or "").strip(), re.I)
     return m.group(1) if m else None
 
 
 def terms_of(node: dict) -> list[str]:
+    """Ontology terms attached directly to a node, as ``id label`` strings."""
     out = []
     for v in node.values():
         vals = v if isinstance(v, list) else [v]
@@ -133,7 +139,11 @@ def walk_evidence(node: Any, path: list[str]) -> Iterator[dict]:
 
 
 def walk_edges(doc: dict) -> Iterator[dict]:
-    """Yield every downstream causal edge under pathophysiology."""
+    """Yield every downstream causal edge under pathophysiology.
+
+    An edge with k evidence items yields k rows; an uncited edge yields one row with an
+    empty reference.
+    """
     for node in doc.get("pathophysiology") or []:
         if not isinstance(node, dict):
             continue
@@ -167,6 +177,11 @@ def walk_edges(doc: dict) -> Iterator[dict]:
 
 
 def load_docs(repo: Path):
+    """Yield every disorder file of the knowledge base as ``(path, document, error)``.
+
+    The document is None when the file does not parse or is not a mapping; only a parse
+    failure also carries the exception. Exits if the folder holds no YAML.
+    """
     files = sorted((repo / "kb" / "disorders").glob("*.yaml"))
     if not files:
         sys.exit(f"no YAML under {repo/'kb'/'disorders'}")
@@ -180,6 +195,7 @@ def load_docs(repo: Path):
 
 
 def commit_of(repo: Path) -> str:
+    """Commit hash checked out in ``repo``, or ``UNKNOWN`` if git cannot tell."""
     try:
         return subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"],
                                        text=True).strip()
@@ -188,7 +204,10 @@ def commit_of(repo: Path) -> str:
 
 
 def wilson(k: int, n: int):
-    """95% Wilson interval — better than normal approximation at small n."""
+    """Proportion ``k / n`` with its 95% Wilson interval, as ``(p, low, high)``.
+
+    Better than the normal approximation at small n. All zeros when ``n`` is 0.
+    """
     if n == 0:
         return (0.0, 0.0, 0.0)
     z, p = 1.96, k / n
@@ -201,6 +220,10 @@ def wilson(k: int, n: int):
 # --------------------------------------------------------------- structure
 
 def cmd_structure(args):
+    """Count edges, evidence and reference types over the whole knowledge base.
+
+    Writes ``structure.md`` and ``per_file.csv``.
+    """
     repo, out = Path(args.repo), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     n_files = n_bad = 0
@@ -282,6 +305,10 @@ def cmd_structure(args):
 # ------------------------------------------------------------------ sample
 
 def cmd_sample(args):
+    """Draw ``--n`` disorders with a fixed seed and record them in ``sample.json``.
+
+    Files that do not parse are skipped and listed, so the sample keeps its size.
+    """
     repo, out = Path(args.repo), Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     files = sorted((repo / "kb" / "disorders").glob("*.yaml"))
@@ -310,6 +337,11 @@ def cmd_sample(args):
 # ------------------------------------------------------------------ sheets
 
 def cmd_sheets(args):
+    """Write the edge and evidence sheets for the drawn disorders, verdicts left blank.
+
+    Overwrites ``audit_edges.csv`` and ``audit_evidence.csv``, including verdicts already
+    entered.
+    """
     out = Path(args.out)
     meta = json.loads((out / "sample.json").read_text())
     repo = Path(args.repo) if args.repo else Path("dismech")
@@ -357,6 +389,11 @@ def _csv(p: Path, fields, rows):
 # ----------------------------------------------------------------- sources
 
 def cmd_sources(args):
+    """Download from PubMed the abstracts cited in the two audit sheets.
+
+    Reads the sheets written by ``sheets`` and needs ``NCBI_EMAIL``. Abstracts already in
+    ``sources/`` are not fetched again; references other than PMIDs are left to the reader.
+    """
     out = Path(args.out); sd = out / "sources"; sd.mkdir(parents=True, exist_ok=True)
     pmids = set()
     for fn in ("audit_edges.csv", "audit_evidence.csv"):
@@ -403,6 +440,10 @@ def cmd_sources(args):
 # --------------------------------------------------------------- summarise
 
 def cmd_summarise(args):
+    """Summarise the verdicts entered by hand, with Wilson intervals, in ``summary.md``.
+
+    Rows without a verdict are ignored; uncited edges are counted apart, never as unsupported.
+    """
     out = Path(args.out)
     E = [r for r in csv.DictReader((out / "audit_edges.csv").open(encoding="utf-8"))]
     V = [r for r in csv.DictReader((out / "audit_evidence.csv").open(encoding="utf-8"))]
@@ -453,8 +494,11 @@ def cmd_summarise(args):
 
 
 def cmd_reliability(args):
-    """Compare pass 1 against a blinded second pass in audit_edges_pass2.csv /
-    audit_evidence_pass2.csv, matched on the same row order."""
+    """Compare pass 1 against a blinded second pass and print agreement and Cohen's kappa.
+
+    The second pass is read from audit_edges_pass2.csv / audit_evidence_pass2.csv, matched on
+    the same row order. Judgments count as stable from kappa 0.6 upwards.
+    """
     out = Path(args.out)
     tot = agree = 0
     cats = Counter(); joint = Counter()
@@ -483,6 +527,7 @@ def cmd_reliability(args):
 
 
 def main():
+    """Parse the command line and run the chosen step of the audit."""
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
