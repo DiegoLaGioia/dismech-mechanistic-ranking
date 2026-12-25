@@ -3,7 +3,9 @@
 The question: is the winning method the integration of two relations, or is it
 multi-hop gene-sharing structure with the term layer contributing nothing?
 """
-exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 import numpy as np
 
 print(f"positives {len(POSITIVES)}   negatives {{k: 600}}")

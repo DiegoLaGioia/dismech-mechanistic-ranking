@@ -4,7 +4,8 @@ Every EvidenceItem anywhere in a disorder file carries a `reference`. We collect
 them per disease, keeping the reference string as-is (PMID:xxxx, doi:xxxx).
 
 Usage: python3 extract_refs.py START STOP
-START and STOP slice the sorted file list. Writes /tmp/dm/rSTART.json.
+START and STOP slice the sorted file list. DISMECH_DIR overrides the input
+folder and DM_DIR the output one. Writes rSTART.json.
 """
 import glob, json, os, sys, yaml
 try:
@@ -14,6 +15,7 @@ except ImportError:
 
 import os
 D = os.environ.get("DISMECH_DIR", "dismech/kb/disorders")
+DM = os.environ.get("DM_DIR", "/tmp/dm")
 files = sorted(glob.glob(os.path.join(D, "*.yaml")))[int(sys.argv[1]):int(sys.argv[2])]
 
 def refs(o, out):
@@ -40,6 +42,6 @@ for f in files:
     refs(d, s)
     out.append({"disease": d.get("name"), "refs": sorted(s)})
 
-json.dump(out, open(f"/tmp/dm/r{sys.argv[1]}.json", "w"))
+json.dump(out, open(f"{DM}/r{sys.argv[1]}.json", "w"))
 print("ok", len(out), "median refs",
       sorted(len(x["refs"]) for x in out)[len(out) // 2] if out else 0)

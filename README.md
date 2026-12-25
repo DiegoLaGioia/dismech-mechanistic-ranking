@@ -40,6 +40,8 @@ cd dismech && git checkout 539b85edecb88e502c2cb9a4a7a60258b2e3a14d && cd ..
 
 mkdir -p /tmp/dm
 python3 harness/rebuild_dump.py 0 1730        # parse the YAML into JSON
+python3 harness/rebuild_dump.py merge         # join the slices for bench.py
+python3 experiments/extract_refs.py 0 1730    # references per disease
 cp harness/pos.py harness/bench.py /tmp/dm/
 python3 harness/bench.py                      # substrate counts, set sizes
 
@@ -50,12 +52,14 @@ python3 experiments/exp_fp.py                 # top 50 under the walk
 python3 experiments/exp_fp_count.py           # top 50 under the shared-GO count
 python3 experiments/exp_baserate.py           # 50 drawn uniformly
 python3 experiments/exp_t4.py                 # pool with the positive-set closure excluded
+python3 experiments/dump_samples.py           # the three adjudicated samples
 python3 experiments/make_adjudication_csv.py  # rebuild the CSV and check the counts
 ```
 
 `DISMECH_DIR` overrides the path to `dismech/kb/disorders`, `DM_DIR` the parsed
-dump location. The parser takes a slice, so it can run in chunks:
-`python3 harness/rebuild_dump.py 0 600`.
+dump location. The parser takes a slice, so it can run in chunks
+(`0 600`, `600 1200`, `1200 1730`) before `merge`; `extract_refs.py` needs the
+whole range in one run.
 
 ## Where each figure comes from
 

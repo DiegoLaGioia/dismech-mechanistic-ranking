@@ -12,7 +12,9 @@ Repair: no candidate negative may have BOTH endpoints among the diseases that
 appear anywhere in the matched positive set.
 """
 import json, collections, math, random, numpy as np
-exec(open('/tmp/dm/bench.py').read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 
 POSDIS = {a for a,b,_,_ in matched} | {b for a,b,_,_ in matched}
 print(f"diseases appearing anywhere in the matched positive set: {len(POSDIS)}")
@@ -80,4 +82,4 @@ print("out of the old top 50:", len(gone))
 for p in gone[:10]: print("   ", p)
 print("\nnew entrants in the repaired top 50:")
 for p in [q for q in rank_new if q not in set(rank_old)][:10]: print("   ", p)
-json.dump({k:list(v) for k,v in res.items()}, open('/tmp/dm/t4.json','w'))
+json.dump({k:list(v) for k,v in res.items()}, open(f'{DM}/t4.json','w'))

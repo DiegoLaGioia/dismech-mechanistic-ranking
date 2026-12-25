@@ -1,12 +1,13 @@
 """Parse a slice of the DisMech disorder files into three JSON dumps.
 
 Usage: python3 harness/rebuild_dump.py START STOP
+       python3 harness/rebuild_dump.py merge
 START and STOP slice the sorted file list. DISMECH_DIR overrides the input folder and
 DM_DIR the output one.
 
 Writes p_all_START.json (nodes, genes, category), p_gr_START.json (the same nodes with
-their causal edges) and p_me_START.json (Mondo parents and HPO terms). bench.py reads
-all.json, graphs.json, m0.json and m900.json from the same folder.
+their causal edges) and p_me_START.json (Mondo parents and HPO terms). ``merge`` joins the slices
+in file order into all.json, graphs.json and meta.json, which bench.py reads.
 """
 
 import glob, json, os, sys, time
@@ -16,6 +17,16 @@ except ImportError: from yaml import SafeLoader as L
 import os
 D=os.environ.get("DISMECH_DIR", "dismech/kb/disorders")
 DM=os.environ.get("DM_DIR", "/tmp/dm")
+if sys.argv[1]=="merge":
+    for part,name in (("p_all","all"),("p_gr","graphs"),("p_me","meta")):
+        ps=sorted(glob.glob(f"{DM}/{part}_*.json"),key=lambda p:int(p.rsplit("_",1)[1][:-5]))
+        if not ps: sys.exit(f"no {part}_*.json in {DM}: parse the slices first")
+        rows=[r for p in ps for r in json.load(open(p))]
+        # overlapping slices would count a disease twice
+        if len({r["disease"] for r in rows})!=len(rows): sys.exit(f"{part}: duplicate diseases, slices overlap")
+        json.dump(rows,open(f"{DM}/{name}.json","w"))
+        print(name,len(rows))
+    sys.exit()
 files=sorted(glob.glob(os.path.join(D,"*.yaml")))[int(sys.argv[1]):int(sys.argv[2])]
 allo=[]; meta=[]; graphs=[]
 t0=time.time()

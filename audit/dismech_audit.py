@@ -19,8 +19,8 @@ Usage
 
   python dismech_audit.py structure --repo ./dismech --out audit/
   python dismech_audit.py sample    --repo ./dismech --out audit/ --n 20 --seed 42
+  python dismech_audit.py sheets    --repo ./dismech --out audit/
   python dismech_audit.py sources   --out audit/
-  python dismech_audit.py sheets    --out audit/
   # ... fill in the verdict columns by hand ...
   python dismech_audit.py summarise --out audit/
   python dismech_audit.py reliability --out audit/   # after the blinded second pass
@@ -71,6 +71,8 @@ EV_FIELDS = [
     # --- filled in by hand ---
     "verdict", "flags", "verification_level", "source_quote", "reason",
 ]
+
+MANUAL_FIELDS = ("verdict", "flags", "verification_level", "source_quote", "reason")
 
 SLOT_KEYS = ("relationship_type", "variant_origin", "penetrance", "expressivity",
              "modifier", "frequency", "phase", "status", "measure_type",
@@ -339,10 +341,15 @@ def cmd_sample(args):
 def cmd_sheets(args):
     """Write the edge and evidence sheets for the drawn disorders, verdicts left blank.
 
-    Overwrites ``audit_edges.csv`` and ``audit_evidence.csv``, including verdicts already
-    entered.
+    Stops without writing if either sheet already holds an entry made by hand, unless
+    ``--force`` is given.
     """
     out = Path(args.out)
+    filled = [p.name for p in (out / "audit_edges.csv", out / "audit_evidence.csv")
+              if _has_manual_entries(p)]
+    if filled and not args.force:
+        sys.exit(f"{', '.join(filled)} already filled in by hand: nothing written "
+                 "(--force overwrites)")
     meta = json.loads((out / "sample.json").read_text())
     repo = Path(args.repo) if args.repo else Path("dismech")
     d = repo / "kb" / "disorders"
@@ -377,6 +384,15 @@ def cmd_sheets(args):
     print("verdict / flags / verification_level / source_quote / reason are blank BY DESIGN.")
     print("Fill them in yourself. Do not have a model fill them in.")
     print(f"wrote {out/'audit_edges.csv'} and {out/'audit_evidence.csv'}")
+
+
+def _has_manual_entries(p: Path) -> bool:
+    """Tell whether a sheet exists and any of its hand-filled columns is not empty."""
+    if not p.exists():
+        return False
+    with p.open(encoding="utf-8", newline="") as fh:
+        return any((row.get(k) or "").strip() for row in csv.DictReader(fh)
+                   for k in MANUAL_FIELDS)
 
 
 def _csv(p: Path, fields, rows):
@@ -536,7 +552,8 @@ def main():
         ("sample", cmd_sample, [("--repo", {"required": True}),
                                 ("--n", {"type": int, "default": 20}),
                                 ("--seed", {"type": int, "default": 42})]),
-        ("sheets", cmd_sheets, [("--repo", {"default": "dismech"})]),
+        ("sheets", cmd_sheets, [("--repo", {"default": "dismech"}),
+                                ("--force", {"action": "store_true"})]),
         ("sources", cmd_sources, []),
         ("summarise", cmd_summarise, []),
         ("reliability", cmd_reliability, []),

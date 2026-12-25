@@ -4,7 +4,9 @@ Turns precision-at-head from a property of one method into a comparison between
 two, and answers the objection that the walk is rediscovering ontology
 co-membership: the count is the purest possible ontology-co-membership score.
 """
-exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 import numpy as np
 
 W = walk([(A_dt, 0.1), (A_dg, 0.9)])

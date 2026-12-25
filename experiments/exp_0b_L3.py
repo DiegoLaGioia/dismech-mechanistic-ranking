@@ -10,7 +10,9 @@ HPO and will be punished by a benchmark whose positives are cross-area.
 
 Neither touches the positive set.
 """
-exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 import numpy as np, random, collections
 
 rng = random.Random(99)
