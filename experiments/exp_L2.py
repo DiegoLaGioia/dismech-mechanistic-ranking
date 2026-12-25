@@ -5,10 +5,12 @@ mechanism.  The council's leakage worry: famous pairs are co-cited because they
 are famous.  Mitigation is the hub filter (drop any reference cited by more than
 k diseases), and the result is reported at every k.
 """
-exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 import numpy as np, collections
 
-R = {d["disease"]: set(d["refs"]) for d in json.load(open("/tmp/dm/r0.json"))}
+R = {d["disease"]: set(d["refs"]) for d in json.load(open(f"{DM}/r0.json"))}
 R = {n: R.get(n, set()) for n in names}
 
 cite = collections.Counter()

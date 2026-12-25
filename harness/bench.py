@@ -15,9 +15,8 @@ DM = os.environ.get("DM_DIR", "/tmp/dm")
 D = json.load(open(f"{DM}/all.json"))
 G = {d["disease"]: d for d in json.load(open(f"{DM}/graphs.json"))}
 META = {}
-for part in ("m0", "m900"):
-    for r in json.load(open(f"{DM}/{part}.json")):
-        META[r["disease"]] = r
+for r in json.load(open(f"{DM}/meta.json")):
+    META[r["disease"]] = r
 
 names = [d["disease"] for d in D]
 N = len(names)

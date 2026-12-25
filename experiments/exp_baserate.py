@@ -4,7 +4,9 @@ Top-50 precision is only interpretable against the rate in the pool. Draw 50 har
 negatives uniformly at random, print them in the same format for adjudication.
 Also: cheap coverage check for the reference layer (L2), no walk needed.
 """
-exec(open("/tmp/dm/bench.py").read().split('if __name__')[0])
+import os
+DM = os.environ.get("DM_DIR", "/tmp/dm")
+exec(open(f"{DM}/bench.py").read().split('if __name__')[0])
 import numpy as np, random, collections
 
 W = walk([(A_dt, 0.1), (A_dg, 0.9)])
@@ -24,7 +26,7 @@ for i, (a, b) in enumerate(samp, 1):
     print(f"    shared GO: {'; '.join(lab[t] for t in sh) or '(none)'}")
 
 # ---------------- L2 coverage, cheap
-R = {d["disease"]: set(d["refs"]) for d in json.load(open("/tmp/dm/r0.json"))}
+R = {d["disease"]: set(d["refs"]) for d in json.load(open(f"{DM}/r0.json"))}
 R = {n: R.get(n, set()) for n in names}
 cite = collections.Counter()
 for n in names:
