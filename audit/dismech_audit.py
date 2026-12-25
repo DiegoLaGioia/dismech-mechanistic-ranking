@@ -14,7 +14,7 @@ Usage
   git clone --depth 1 https://github.com/monarch-initiative/dismech.git
   cd dismech && git rev-parse HEAD && cd ..
 
-  export NCBI_EMAIL=diego.lagioia@gmail.com
+  export NCBI_EMAIL=you@example.org
   export NCBI_API_KEY=...        # optional, 3/s -> 10/s
 
   python dismech_audit.py structure --repo ./dismech --out audit/

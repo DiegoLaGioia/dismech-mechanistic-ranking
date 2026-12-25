@@ -1,7 +1,7 @@
 # Ranking mechanistic relationships between rare diseases, and fixing the evaluation that hid the result
 
 **Anthropic AI for Science — Rare Disease Research Grants, Track 1**
-Diego La Gioia · University of Pisa · diego.lagioia@gmail.com
+Diego La Gioia · University of Pisa
 All measurements at DisMech commit `539b85edecb88e502c2cb9a4a7a60258b2e3a14d`, 1–2 August 2026. Every current figure is reproduced by `bench.py` in one command. Code, outputs, the full measurement record and the 150 adjudicated pairs: https://github.com/DiegoLaGioia/dismech-mechanistic-ranking
 
 ---
